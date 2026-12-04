@@ -1,55 +1,68 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#11141d">
-  <meta name="description" content="RageReset — a playful, private cartoon stress break.">
-  <title>RageReset — Release. Reset.</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="game.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b16">
+<meta name="description" content="RageReset — a private, playful cartoon boxing arena.">
+<title>RageReset — Release. Reset.</title>
+<link rel="stylesheet" href="style.css">
+<script src="game.js" defer></script>
 </head>
 <body>
-  <main class="app">
-    <header class="topbar">
-      <a class="brand" href="#" id="brand" aria-label="RageReset home"><span class="brand-mark">R</span><span>Rage<span class="accent">Reset</span><small>THE VIRTUAL RAGE ROOM</small></span></a>
-      <div class="tools" id="tools" hidden>
-        <button class="icon-btn" id="sound" type="button" aria-pressed="true" aria-label="Sound on" title="Toggle sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
-        <button class="icon-btn" id="motion" type="button" aria-pressed="true" aria-label="Impact effects on" title="Toggle impact effects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-8 12h6l-1 8 9-13h-7z"/></svg></button>
-        <button class="icon-btn" id="change" type="button" aria-label="Change name" title="Change name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-6 6 6 6M3 12h11a5 5 0 0 1 5 5"/></svg></button>
-      </div>
-    </header>
-    <section class="stage" id="stage" aria-label="Cartoon boxing arena">
-      <canvas id="arena" tabindex="0" aria-label="Interactive cartoon practice dummy. Tap, swipe, or press Space to interact."></canvas>
-      <div class="game-top" id="game-top" hidden><span class="live-dot"></span> THE RING <span class="separator">/</span> <span id="session-label"></span></div>
-      <div class="intro" id="intro">
-        <div class="intro-card">
-          <div class="eyebrow"><span class="live-dot"></span> YOUR PRIVATE VIRTUAL RAGE ROOM</div>
-          <h1>Release.<br><span>Reset.</span></h1>
-          <p>Give your frustration a name. Step into the ring and take a playful break.</p>
-          <form id="entry">
-            <label for="target">Who or what is on your mind?</label>
-            <input id="target" maxlength="32" placeholder="Enter a name or frustration" autocomplete="off" spellcheck="false" required>
-            <button class="primary" type="submit">Enter the ring <span aria-hidden="true">→</span></button>
-          </form>
-          <button class="text-btn" id="anonymous" type="button">Use a generic practice dummy</button>
-          <div class="private"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg> Names stay on your device, in this session.</div>
-        </div>
-      </div>
-      <div class="cooldown" id="cooldown" hidden>
-        <div class="calm-card">
-          <div class="eyebrow">TAKE A MOMENT</div>
-          <h2>Time to reset.</h2>
-          <div class="breath-wrap"><div class="breath-orb" id="orb"></div><span id="breath-label">Breathe in</span></div>
-          <p>Follow the circle at a comfortable pace.</p>
-          <button class="primary" id="resume" type="button">Back to the ring</button>
-          <button class="text-btn" id="finish" type="button">End session</button>
-        </div>
-      </div>
-      <div class="game-bottom" id="game-bottom" hidden><div class="gesture-hint"><span class="hint-pulse"></span><span>Tap · Swipe · Drag</span></div><button id="reset" class="reset-btn" type="button">Take a breather <span aria-hidden="true">↗</span></button></div>
-    </section>
-    <footer><span>RageReset <span class="separator">/</span> a playful break</span><span>Private by design · No accounts</span></footer>
-    <p class="sr-only" id="status" role="status"></p>
-  </main>
+<main id="app">
+  <div id="arena" aria-hidden="true"><div class="arena-fallback"></div></div>
+  <div class="vignette"></div>
+  <header class="topbar">
+    <button class="icon" id="home" aria-label="Home" title="Home" hidden><svg viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10h-6v-7H9v7H3z"/></svg></button>
+    <div class="wordmark">Rage<span>Reset</span></div>
+    <div class="actions" id="actions" hidden>
+      <button class="icon" id="sound" aria-label="Mute sound" aria-pressed="true" title="Toggle sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
+      <button class="icon" id="settings" aria-label="Settings" aria-expanded="false" title="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3"/></svg></button>
+    </div>
+  </header>
+  <aside class="settings panel" id="options" hidden>
+    <h2>Settings</h2>
+    <label>Impact effects <input type="checkbox" id="effects" checked></label>
+    <label>Vibration <input type="checkbox" id="haptics" checked></label>
+    <label>Reduced motion <input type="checkbox" id="reduced"></label>
+    <button class="secondary" id="change">Change name</button>
+  </aside>
+  <section id="intro" class="screen intro">
+    <div class="hero">
+      <svg class="emblem" viewBox="0 0 120 100" aria-hidden="true"><path d="m59 4 8 19 17-13-2 24 25-3-16 18 18 13-27 3-1 24-17-15-14 21-5-23-24 4 10-21-21-10 23-8-6-23 21 10z" fill="#ffb04e"/><g stroke="#0b1020" stroke-width="4" stroke-linejoin="round"><path d="M28 61c-11-9-10-23 0-31 9-9 20-6 26 2 3-17 23-22 35-9 13 12 9 29 0 39L69 83 53 72 38 86 19 70z" fill="#ff334d"/><path d="m28 61 13 11 15-14m7-19c15-10 27 5 17 18" fill="none"/></g></svg>
+      <h1>Rage<span>Reset</span></h1>
+      <p>Release. Play. Reset.</p>
+    </div>
+    <form class="panel entry" id="entry">
+      <label for="name">What's on your mind?</label>
+      <p>Give your cartoon sparring dummy a name.</p>
+      <input id="name" maxlength="32" placeholder="Enter a name or frustration" autocomplete="off" required>
+      <button class="primary" id="enter" type="submit">Enter the ring <span aria-hidden="true">→</span></button>
+      <p class="load" id="load" role="status">Preparing the arena…</p>
+      <a id="legacy" class="legacy" href="classic/index.html" hidden>Open lightweight classic version</a>
+    </form>
+    <div class="benefits"><span><b>⚡</b>Interactive</span><span><b>◎</b>Private</span><span><b>✦</b>Reset</span></div>
+  </section>
+  <section id="play" class="screen play" hidden>
+    <div class="ring-tag"><i></i> LIVE ARENA <span> / </span><strong id="target"></strong></div>
+    <div class="gesture-zone" id="gesture" tabindex="0" role="button" aria-label="Interactive cartoon sparring dummy. Tap or swipe, or press Space."></div>
+    <div class="play-bottom">
+      <div class="hint" id="hint"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M17 22V10a3 3 0 0 1 6 0v10l4-2 4 2 3 3v6l-5 8H16L8 24a3 3 0 0 1 5-3l4 5M12 5 8 1m20 4 4-4M5 12H1m38 0h-4"/></svg><strong>Tap, swipe or drag</strong><span>Interact with your cartoon dummy</span></div>
+      <button class="secondary reset-button" id="cool">Reset &amp; breathe <span>↗</span></button>
+    </div>
+  </section>
+  <section id="cooldown" class="screen cooldown" hidden>
+    <div class="cool-content">
+      <h2>Reset &amp; Breathe</h2><p>Take a moment to cool down.</p>
+      <div class="breath-wrap"><div class="breath-orb" id="orb"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 9c-15 13-15 28 0 40 15-12 15-27 0-40ZM12 24c-1 17 6 27 20 25M52 24c1 17-6 27-20 25M4 38c3 13 14 20 28 11 14 9 25 2 28-11"/></svg><strong id="breathText">Breathe in</strong><span id="breathCount">4s</span></div></div>
+      <p class="breath-note">Follow the circle at a comfortable pace.</p>
+      <button class="primary" id="again">Back to the ring</button>
+      <button class="text-button" id="finish">End session</button>
+    </div>
+  </section>
+  <footer><span>RAGE / RESET</span><span>Just a game · No names stored</span></footer>
+  <div id="flash" aria-hidden="true"></div>
+</main>
 </body>
 </html>

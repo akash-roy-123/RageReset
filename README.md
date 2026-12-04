@@ -1,44 +1,17 @@
-# RageReset
+# RageReset V2
 
-A private, mobile-first cartoon rage room. Enter a name or frustration, interact with an elastic cartoon practice dummy, and optionally take a guided breathing break. This is entertainment, not therapy or an anger-treatment tool.
+A private, mobile-first cartoon boxing playground inspired by the approved cinematic design. No accounts, analytics, backend, or names sent to a server. Entertainment only, not therapy.
 
-## Run locally
+## Run
 
-Open `index.html` directly in a modern browser, or serve this directory:
+Serve the repository root with a static web server (for example, `python -m http.server 8080`) and open http://localhost:8080. GitHub Pages serves the same files directly; use main and / (root).
 
-```bash
-python -m http.server 8080
-```
+V2 uses Three.js 0.160.1 from jsDelivr at runtime. An internet connection and WebGL are needed for the 3D experience. The original self-contained V1 is retained at classic/index.html as a lightweight fallback. V2 uses original procedural geometry, materials and dynamic canvas text; it does not embed the concept artwork or require a licensed character asset.
 
-Open http://localhost:8080. No installation, build, account, backend, CDN or API key is required.
+## Interactions
 
-## Publish on GitHub Pages
+Tap or swipe the cartoon dummy; drag gestures change the direction of its spring-based movement. Quick successive interactions blend together. Motion is non-graphic and deliberately exaggerated. Sound, vibration, and impact effects can be toggled. Keyboard users can use Space or Enter on the arena. Reset & breathe opens an optional timed breathing visual; end session clears the name.
 
-1. Copy `index.html`, `style.css`, `game.js`, `README.md`, and `.nojekyll` to the root of your existing repository (review any existing files before overwriting).
-2. Commit and push from your local clone:
+## Limitations
 
-```bash
-git status
-git add index.html style.css game.js README.md .nojekyll
-git commit -m "Add RageReset mobile web game"
-git push origin HEAD
-```
-
-3. On GitHub, open **Settings → Pages**. Under **Build and deployment**, select **Deploy from a branch**, choose the branch you pushed (usually `main`) and `/ (root)`, then **Save**.
-4. Open the published URL shown in Pages. For a project repository it usually looks like `https://USERNAME.github.io/REPOSITORY/`. A user-site repository uses `https://USERNAME.github.io/`.
-
-## Controls
-
-- Tap the dummy: short elastic reaction.
-- Swipe or drag from the dummy: blended directional motion.
-- Repeated taps: momentum and exaggerated tumbling/recovery.
-- Keyboard: focus the arena and press Space or Enter.
-- Speaker button: sound on/off.
-- Lightning button: impact effects and vibration on/off; respects reduced-motion preference initially.
-- Back arrow: change name; Take a breather: optional slow breathing visual.
-
-## Implementation
-
-Canvas 2D rendering with a dimensional cartoon style, constrained articulated points, damped Verlet-style motion, pose recovery, floor boundaries, procedural impact sounds and limited particles. Device pixel ratio is capped to reduce mobile rendering cost. Pointer Events handle touch and mouse. Browser audio requires user interaction. Browser vibration support varies (typically absent in iOS Safari). The breathing view uses a 4-second inhale and 6-second exhale visual; follow only if comfortable.
-
-No name is transmitted, saved to local storage or written into the URL. No analytics or third-party resources are included. GitHub Pages itself may collect ordinary hosting/access logs. There is no true 3D mesh, rigged GLB, service worker, or full physics collision simulation in this prototype. No assets from Talking Tom are used. Physical-device testing is recommended before sharing.
+The boxer is a procedural 3D model, not an exact recreation of the concept illustration. Motion is an articulated spring simulation, not a full rigid-body ragdoll or anatomical simulation. Browser/device WebGL performance, mobile Safari audio and vibration support vary. Test on physical devices before sharing widely.
