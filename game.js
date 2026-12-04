@@ -252,7 +252,7 @@ function frame(t){
   if(active==='play')pose(dt);
   shake*=Math.exp(-dt*15);
   camera.position.set((Math.random()-.5)*shake,2.65+(Math.random()-.5)*shake,6.4);
-  camera.lookAt(0,1.65,0);renderer.render(scene,camera);
+  camera.lookAt(0,1.65,0);try{renderer.render(scene,camera);}catch(err){failure(err);if(active!=='intro')show('intro');}
 }
 function touchesBoxer(x,y){
   if(!boxer||!boxer.visible)return false;
@@ -280,7 +280,7 @@ gesture.addEventListener('pointercancel',()=>drag=null);
 gesture.addEventListener('lostpointercapture',()=>drag=null);
 gesture.addEventListener('keydown',e=>{if(e.code==='Space'||e.key==='Enter'){e.preventDefault();hit(0,0,.8);}});
 document.addEventListener('visibilitychange',()=>{drag=null;lastFrame=0;});
-function failure(err){console.warn('RageReset 3D unavailable',err);ready=false;enter.disabled=true;$('load').textContent='3D is unavailable on this connection or device.';$('legacy').hidden=false;if(frameId)cancelAnimationFrame(frameId);}
+function failure(err){console.warn('RageReset 3D unavailable',err);ready=false;$('arena').classList.remove('is-ready');enter.disabled=true;$('load').textContent='3D is unavailable on this connection or device.';$('legacy').hidden=false;if(frameId)cancelAnimationFrame(frameId);}
 async function init(){
   const slow=setTimeout(()=>{$('legacy').hidden=false;$('load').textContent='Still loading 3D…';},6000);
   try{
@@ -290,7 +290,9 @@ async function init(){
     renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
     renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();failure(new Error('WebGL context lost'));if(active!=='intro')show('intro');});
     $('arena').appendChild(renderer.domElement);scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(42,1,.1,40);
-    buildArena();resize();new ResizeObserver(resize).observe($('arena'));
+    buildArena();resize();
+    camera.position.set(0,2.65,6.4);camera.lookAt(0,1.65,0);renderer.render(scene,camera);
+    $('arena').classList.add('is-ready');new ResizeObserver(resize).observe($('arena'));
     ready=true;enter.disabled=false;$('load').textContent='3D arena ready · Private session';$('legacy').hidden=true;frameId=requestAnimationFrame(frame);
   }catch(err){failure(err);}finally{clearTimeout(slow);}
 }
